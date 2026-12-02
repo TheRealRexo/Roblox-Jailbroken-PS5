@@ -1,4 +1,0 @@
-bytes=234844202
-name=Roblox
-id=com.roblox.client
-icons=2
