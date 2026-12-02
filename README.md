@@ -14,10 +14,11 @@ This is a homebrew package that wraps the official Roblox APK to run on a modded
 
 ## Installation
 
-1. Jailbreak your PS5 (firmware supported by the Hydroid runtime)
-2. Copy this entire folder to your PS5 storage (via USB or web flash method)
-3. Ensure `game/roblox.apk` is present
-4. Launch the app from the home screen
+1. Jailbreak your PS5
+2. Copy this entire folder to your PS5 storage (/data/homebrew/)
+3. Launch the shadowmountplus payload to install the homebrew app
+4. Put your own apk in `/data/homebrew/PPSA26384/game/roblox.apk`
+5. Launch the app from the home screen
 
 ## File Structure
 
@@ -45,4 +46,4 @@ PPSA26384/
 
 ## License
 
-MIT License
+GNU General Public License v3.0
