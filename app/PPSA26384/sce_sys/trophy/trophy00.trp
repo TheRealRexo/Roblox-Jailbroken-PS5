@@ -5,7 +5,7 @@
     <trophytype>Platinum</trophytype>
     <name>Roblox Legend</name>
     <detail>Awarded all trophies.</detail>
-    <icon>trophy_platinum.png</icon>
+    <icon>trophy_roblox_plat_001.png</icon>
     <hidden>false</hidden>
     <progression>0</progression>
     <progressionmax>100</progressionmax>
@@ -15,7 +15,7 @@
     <trophytype>Gold</trophytype>
     <name>Scout</name>
     <detail>You played a Roblox game!</detail>
-    <icon>trophy_gold.png</icon>
+    <icon>trophy_roblox_gold_001.png</icon>
     <hidden>false</hidden>
     <progression>10</progression>
     <progressionmax>100</progressionmax>
@@ -25,7 +25,7 @@
     <trophytype>Gold</trophytype>
     <name>Explorer</name>
     <detail>You played 5 different Roblox games.</detail>
-    <icon>trophy_gold.png</icon>
+    <icon>trophy_roblox_gold_002.png</icon>
     <hidden>false</hidden>
     <progression>20</progression>
     <progressionmax>100</progressionmax>
@@ -35,7 +35,7 @@
     <trophytype>Silver</trophytype>
     <name>Trailblazer</name>
     <detail>You played 15 different Roblox games.</detail>
-    <icon>trophy_silver.png</icon>
+    <icon>trophy_roblox_silver_001.png</icon>
     <hidden>false</hidden>
     <progression>40</progression>
     <progressionmax>100</progressionmax>
@@ -45,7 +45,7 @@
     <trophytype>Silver</trophytype>
     <name>Pollster</name>
     <detail>You rated 5 Roblox games.</detail>
-    <icon>trophy_silver.png</icon>
+    <icon>trophy_roblox_silver_002.png</icon>
     <hidden>false</hidden>
     <progression>50</progression>
     <progressionmax>100</progressionmax>
