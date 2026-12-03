@@ -6,7 +6,7 @@ Homebrew app for jailbroken PS5s that runs **Roblox** (Android) via the Hydroid 
 
 This is a homebrew package that wraps the official Roblox APK to run on a modded PS5. The APK is not included — you must provide your own `roblox.apk` and place it in the `game/` folder.
 
-## Features (v1.3.0)
+## Features (v1.2.0)
 
 - 🎮 Full Roblox experience on PS5
 - 🏆 **8 trophies + platinum** — local multi-signal achievement tracking
@@ -99,7 +99,7 @@ tail -n 20 /data/homebrew/PPSA26384/android.log
 
 ## How It Works
 
-### Trophy Detection (v1.3.0)
+### Trophy Detection (v1.2.0)
 
 The Roblox tracker uses a **multi-signal local system** — no external API required:
 
