@@ -1,4 +1,7 @@
+# APK files - must NOT be in repo (DMCA/copyright)
 *.apk
+*.apk/**
+*.zip
 *.bin
 *.log
 trace.txt
