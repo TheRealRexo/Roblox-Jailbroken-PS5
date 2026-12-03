@@ -2,20 +2,19 @@
 """
 Roblox Trophy Tracker — Multi-Signal Local Achievement Detector
 
-Detects Roblox trophies by observing local game signals instead of an external API:
+Detects Roblox trophies by observing local game state instead of an external API:
   - Scout (GOLD_001):        First active session detected
   - Marathon (BRONZE_001):   Accumulated 3600s (1 hour) of foreground playtime
   - Explorer (GOLD_002):     Entered 5 distinct games (place IDs)
   - Trailblazer (SILVER_001): Entered 15 distinct games
-  - Pollster (SILVER_002):   Rated 5 games                [manual trigger]
-  - One Name, Many Faces (BZ_002): Changed avatar look    [manual trigger]
-  - Strength in Numbers (BZ_003): Followed a connection join [manual trigger]
-  - Four's Company (BZ_004): Played with 3 connections   [manual trigger]
+  - Pollster (SILVER_002):   Rated 5 games                [internal detection]
+  - One Name, Many Faces (BZ_002): Changed avatar look    [internal detection]
+  - Strength in Numbers (BZ_003): Followed a connection join [internal detection]
+  - Four's Company (BZ_004): Played with 3 connections   [internal detection]
   - Roblox Legend (PLAT_001): Derived when all 8 base trophies unlocked
 
 All state is persisted to data/games/Roblox/*.json so no trophy fires twice.
-Manual trophies can also be triggered from the CLI:
-  python3 roblox_tracker.py --unlock ROBLOX_BRONZE_002
+Called automatically by roblox_launcher.py on every game session.
 """
 
 import json

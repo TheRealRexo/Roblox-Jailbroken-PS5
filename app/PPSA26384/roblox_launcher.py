@@ -74,7 +74,7 @@ def run_tracker_daemon():
 
 def main():
     log("=" * 50)
-    log("Roblox Trophy Tracker starting...")
+    log("Roblox Trophy Tracker v1.2.0 starting...")
     log(f"Registered trophies: {len(REGISTRY.all_ids)} base + 1 derived")
 
     write_pid()

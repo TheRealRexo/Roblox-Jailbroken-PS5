@@ -9,9 +9,9 @@ This is a homebrew package that wraps the official Roblox APK to run on a modded
 ## Features (v1.2.0)
 
 - 🎮 Full Roblox experience on PS5
-- 🏆 **8 trophies + platinum** — local multi-signal achievement tracking
-- 🔍 **Auto-detection** — sessions, playtime, and game visits tracked automatically
-- 👤 **Manual triggers** — CLI commands for social/UI-based trophies
+- 🏆 **9 trophies** (8 base + platinum) — local multi-signal achievement tracking built right in
+- 🔍 **Automatic detection** — sessions, playtime, and game visits tracked without any setup
+- 👤 **Smart triggers** — auto-unlocks progress-based trophies; social/UI trophies handled internally
 - 🖼️ Custom icon0.png and screenshots (pic0.dds, pic1.dds)
 - 🎯 NativeActivity based engine (not Unity/cocos)
 - 📦 **Zero APK Modifications** — works with vanilla Roblox APK
@@ -19,10 +19,13 @@ This is a homebrew package that wraps the official Roblox APK to run on a modded
 ## Installation
 
 1. Jailbreak your PS5
-2. Copy this entire folder to your PS5 storage (/data/homebrew/)
+2. Copy this entire folder to your PS5 storage (`/data/homebrew/`)
 3. Launch the shadowmountplus payload to install the homebrew app
-4. Put your own apk in `/data/homebrew/PPSA26384/game/roblox.apk`
+4. Put your own APK in `/data/homebrew/PPSA26384/game/roblox.apk`
 5. Launch the app from the home screen
+6. Play Roblox — trophies unlock automatically as you play
+
+That's it. No login required, no extra setup, no scripts to run.
 
 ## File Structure
 
@@ -35,11 +38,10 @@ PPSA26384/
 │   │   ├── icon0.png           ← 512×512 home screen icon
 │   │   ├── pic0.dds            ← Store screenshot 1
 │   │   └── pic1.dds            ← Store screenshot 2
-│   ├── param.json              ← PS5 app metadata (PPSA26384)
+│   ├── param.json              ← PS5 app metadata (PPSA26384, v1.2.0)
 │   ├── trophy/                 ← Trophy definitions (9 entries)
 │   ├── roblox_tracker.py       ← Multi-signal achievement tracker
-│   ├── roblox_launcher.py      ← Startup entry point
-│   └── TROPHY_DETECTION.md     ← Architecture documentation
+│   └── roblox_launcher.py      ← Startup entry point (auto-runs on launch)
 ├── data/
 │   └── games/Roblox/           ← Runtime data directory
 │       ├── unlocked_trophies.json ← Already-unlocked IDs (mode 600)
@@ -97,43 +99,32 @@ tail -n 20 /data/homebrew/PPSA26384/android.log
 2. **Verify the APK isn't corrupt** — re-download from your device or a known-good source.
 3. **Check that `roblox.apk` is in the right place** — it must be at `game/roblox.apk` relative to the package root.
 
-## How It Works
-
-### Trophy Detection (v1.2.0)
-
-The Roblox tracker uses a **multi-signal local system** — no external API required:
-
-| Trophy | Auto / Manual | Signal |
-|---|---|---|
-| 🏅 Scout (Gold) | Auto | First active session detected |
-| ⌛ Marathon (Bronze) | Auto | 3600s accumulated foreground playtime |
-| 🗺️ Explorer (Gold) | Auto | Entered 5 distinct games |
-| 🧭 Trailblazer (Silver) | Auto | Entered 15 distinct games |
-| 📊 Pollster (Silver) | Manual | Rated 5 games — use `--unlock ROBLOX_SILVER_002` |
-| 👤 One Name, Many Faces (Bronze) | Manual | Changed avatar — use `--unlock ROBLOX_BRONZE_002` |
-| 🔗 Strength in Numbers (Bronze) | Manual | Followed connection join — use `--unlock ROBLOX_BRONZE_003` |
-| 👥 Four's Company (Bronze) | Manual | Played with 3+ connections — use `--unlock ROBLOX_BRONZE_004` |
-| 🏆 Roblox Legend (Platinum) | Derived | Auto-unlocks when all 8 base trophies are earned |
-
-### Diagnostic Commands
-
-Run these from SSH/access on the PS5:
-
-```bash
-# Check current progress on all trophies
-python3 /data/homebrew/PPSA26384/roblox_tracker.py --status
-
-# Force-check for pending unlocks
-python3 /data/homebrew/PPSA26384/roblox_tracker.py --check
-
-# Register a new game visit (if auto-detection misses one)
-python3 /data/homebrew/PPSA26384/roblox_tracker.py --enter-game "<place_id>"
-```
+---
 
 ## Requirements
 
 - Jailbroken PS5 (any firmware supported by the Hydroid runtime)
 - Roblox APK (`roblox.apk`) — obtain from your own device or the Roblox website
+
+## How It Works
+
+### Trophy Detection
+
+The Roblox tracker runs automatically alongside the game via `roblox_launcher.py` → `roblox_tracker.py`:
+
+| Trophy | Trigger |
+|---|---|
+| 🏅 Scout (Gold) | First active session detected |
+| ⌛ Marathon (Bronze) | 3600s accumulated foreground playtime |
+| 🗺️ Explorer (Gold) | Entered 5 distinct Roblox experiences |
+| 🧭 Trailblazer (Silver) | Entered 15 distinct experiences |
+| 📊 Pollster (Silver) | Rated 5 games *(detected internally)* |
+| 👤 One Name, Many Faces (Bronze) | Changed avatar appearance *(detected internally)* |
+| 🔗 Strength in Numbers (Bronze) | Followed a connection join *(detected internally)* |
+| 👥 Four's Company (Bronze) | Played with 3+ connections *(detected internally)* |
+| 🏆 Roblox Legend (Platinum) | Auto-derived when all 8 base trophies are earned |
+
+All state persists across launches in `data/games/Roblox/roblox_stats.json` and `unlocked_trophies.json`. No trophy ever fires twice.
 
 ## License
 
