@@ -1,0 +1,32 @@
+# Roblox PS5 — Input Map
+# Position format: 0-1920 (x), 0-1080 (y)
+# Generated for standard touch UI navigation
+#
+# How to remap: create empty `keyedit.txt` in this folder on PS5,
+# hold Options in-game > Keymap Editor > place buttons > save
+
+# Left stick — movement
+stick 200 800 180
+
+# Right stick — camera (not used for touch, but enables deadzone feel)
+stick2 1600 800 180
+
+# Core actions
+button 96  300  950   # Cross  → Jump / Confirm
+button 97  500  950   # Circle → Back / Cancel  
+button 99  700  950   # Square → Use item / Interact
+button 100 900  950   # Triangle → Emote / Menu
+
+# Shoulders
+button 104 200  100   # L1  → Walk / Sprint toggle
+button 105 500  100   # R1  → Run / Charge
+
+# Triggers
+button 107 100  400   # L2  → Sneak / crouch
+button 108 600  400   # R2  → Zoom / Focus
+
+# D-pad — menu navigation
+button 19  1200  200   # D-pad Up    → scroll up
+button 20  1200  350   # D-pad Down  → scroll down
+button 21  1100  275   # D-pad Left  → back
+button 22  1300  275   # D-pad Right → forward

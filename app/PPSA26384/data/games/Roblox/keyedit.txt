@@ -1,0 +1,4 @@
+[Keymap Editor Ready]
+# Delete this file after configuring your controls.
+# To use: place this file in data/games/Roblox/ on your PS5,
+# launch Roblox, hold Options > Keymap Editor.
