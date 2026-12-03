@@ -39,6 +39,54 @@ PPSA26384/
 └── eboot.bin              ← Hydroid Android runtime loader
 ```
 
+## APK Compatibility
+
+**This is the most common source of launch failures.** Hydroid requires a **single, unified APK** — it does not support split APKs or Play Store app bundles.
+
+### ✅ What Works
+
+| Requirement | Detail |
+|---|---|
+| **APK format** | Single `.apk` file (not split/apkset/bundle) |
+| **Source** | Sideloaded from your Android device via `adb pull`, or downloaded as a full APK from a trusted mirror |
+| **Architecture** | `arm64-v8a` only — do not use `armeabi-v7a` (32-bit) APKs |
+
+### ❌ What Does Not Work
+
+| Issue | Symptom | Fix |
+|---|---|---|
+| **Split APK / App Bundle** | `no game entry point in the APK libraries` | Download a single universal APK instead |
+| **Wrong architecture** | Crash on launch / native library load failure | Use an `arm64-v8a` build |
+| **Corrupt or incomplete APK** | Extraction succeeds but runtime fails | Re-download and verify file size |
+
+### How to Get a Compatible APK
+
+1. On your Android device (with USB debugging enabled):
+   ```bash
+   adb pull /data/app/com.roblox.client-*/base.apk ~/Downloads/roblox.apk
+   ```
+2. Verify it's a single file:
+   ```bash
+   file ~/Downloads/roblox.apk
+   # Should say: Zip archive data, ...
+   ```
+3. Rename/copy to `game/roblox.apk` inside the package folder.
+
+### Troubleshooting: "no game entry point in the APK libraries"
+
+If you see this error in `android.log` (typically around line 459), follow these steps:
+
+```
+# Check android.log for the exact error
+tail -n 20 /data/homebrew/PPSA26384/android.log
+```
+
+1. **Confirm it's a single APK** — run `unzip -l roblox.apk | head -5`. If you see `split-base`, `split-configs`, etc., it's a split bundle and will not work.
+2. **Verify the APK isn't corrupt** — re-download from your device or a known-good source.
+3. **Check that `roblox.apk` is in the right place** — it must be at `game/roblox.apk` relative to the package root.
+
+---
+
 ## Requirements
 
 - Jailbroken PS5 (any firmware supported by the Hydroid runtime)
