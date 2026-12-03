@@ -130,21 +130,6 @@ python3 /data/homebrew/PPSA26384/roblox_tracker.py --check
 python3 /data/homebrew/PPSA26384/roblox_tracker.py --enter-game "<place_id>"
 ```
 
-### Troubleshooting: "no game entry point in the APK libraries"
-
-If you see this error in `android.log` (typically around line 459), follow these steps:
-
-```
-# Check android.log for the exact error
-tail -n 20 /data/homebrew/PPSA26384/android.log
-```
-
-1. **Confirm it's a single APK** — run `unzip -l roblox.apk | head -5`. If you see `split-base`, `split-configs`, etc., it's a split bundle and will not work.
-2. **Verify the APK isn't corrupt** — re-download from your device or a known-good source.
-3. **Check that `roblox.apk` is in the right place** — it must be at `game/roblox.apk` relative to the package root.
-
----
-
 ## Requirements
 
 - Jailbroken PS5 (any firmware supported by the Hydroid runtime)
